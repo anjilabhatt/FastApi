@@ -2,18 +2,8 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
-@app.get('/')
-def home():
-    return {'message':"Welcome to FastApi"}
-
-
-@app.get('/about')
-def about():
-    return{"message":"This is about page"}
-
-
-@app.get('/users')
-def users():
-    return{
-        "users":["Anjila","Hari","Sita"]
-    }
+@app.get('/users/{user_id}')
+def users(user_id:int):
+   return {
+       "user_id":user_id
+   }
